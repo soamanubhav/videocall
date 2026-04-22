@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Premium Video Calling</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Video Area -->
+        <main class="video-arena">
+            <div class="video-wrapper">
+                <!-- Placeholder for remote video, or local if alone -->
+                <video id="mainVideo" autoplay playsinline></video>
+                <div class="video-overlay">
+                    <div class="user-badge">
+                        <span class="pulse"></span>
+                        <span id="mainUserName">Waiting for connection...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Picture-in-Picture Local Video -->
+            <div class="pip-wrapper">
+                <video id="localVideo" autoplay playsinline muted></video>
+                <div class="user-badge pip-badge">You</div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="controls-panel">
+                <button class="control-btn active" id="micBtn" title="Toggle Microphone">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="control-btn active" id="camBtn" title="Toggle Camera">
+                    <i class="fas fa-video"></i>
+                </button>
+                <button class="control-btn" id="shareBtn" title="Share Screen">
+                    <i class="fas fa-desktop"></i>
+                </button>
+                <button class="control-btn danger" id="endBtn" title="End Call">
+                    <i class="fas fa-phone-slash"></i>
+                </button>
+            </div>
+        </main>
+
+        <!-- Sidebar for Chat/Participants -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Meeting Details</h2>
+                <div class="tabs">
+                    <button class="tab active" data-target="participants">Participants (1)</button>
+                    <button class="tab" data-target="chat">Chat</button>
+                </div>
+            </div>
+            
+            <div class="sidebar-content" id="participantsView">
+                <div class="participant-list">
+                    <div class="participant-item me">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <div class="details">
+                            <span class="name">You</span>
+                            <span class="status">Host</span>
+                        </div>
+                        <div class="actions">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-content hidden" id="chatView">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system">
+                        <span>Meeting started. Messages are end-to-end encrypted.</span>
+                    </div>
+                </div>
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chatInput" placeholder="Type a message...">
+                    <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
